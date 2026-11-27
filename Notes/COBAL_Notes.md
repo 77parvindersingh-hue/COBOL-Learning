@@ -2546,3 +2546,731 @@ UNTIL → when to stop
 ```
 
 🔥 **Day 06 = `PERFORM VARYING` + `FROM` + `BY` + `UNTIL`.**
+# 🟦 COBOL — DAY 07
+
+## Arithmetic Operations, COMPUTE & ACCEPT
+
+In Day 07, we learned how to perform mathematical calculations in COBOL and combine arithmetic operations with loops.
+
+---
+
+# 1️⃣ Arithmetic Operations in COBOL
+
+COBOL provides specific arithmetic statements for performing calculations.
+
+The four basic arithmetic operations are:
+
+| Operation | COBOL Keyword |
+|---|---|
+| Addition | `ADD` |
+| Subtraction | `SUBTRACT` |
+| Multiplication | `MULTIPLY` |
+| Division | `DIVIDE` |
+
+---
+
+# 2️⃣ ADD — Addition
+
+`ADD` is used to add one value to another.
+
+### Syntax
+
+```cobol
+ADD NUM1 TO NUM2
+```
+
+This means:
+
+```text
+NUM2 = NUM2 + NUM1
+```
+
+### Example
+
+```cobol
+01 NUM1 PIC 9(3) VALUE 100.
+01 NUM2 PIC 9(3) VALUE 200.
+
+ADD NUM1 TO NUM2
+DISPLAY "RESULT: " NUM2
+```
+
+Output:
+
+```text
+RESULT: 300
+```
+
+### Python equivalent
+
+```python
+num2 = num2 + num1
+```
+
+---
+
+# 3️⃣ SUBTRACT — Subtraction
+
+`SUBTRACT` is used to subtract one value from another.
+
+### Syntax
+
+```cobol
+SUBTRACT NUM1 FROM NUM2
+```
+
+This means:
+
+```text
+NUM2 = NUM2 - NUM1
+```
+
+### Example
+
+If:
+
+```text
+NUM1 = 100
+NUM2 = 300
+```
+
+After:
+
+```cobol
+SUBTRACT NUM1 FROM NUM2
+```
+
+The result is:
+
+```text
+NUM2 = 200
+```
+
+### Python equivalent
+
+```python
+num2 = num2 - num1
+```
+
+---
+
+# 4️⃣ MULTIPLY — Multiplication
+
+`MULTIPLY` is used to multiply two numeric values.
+
+### Syntax
+
+```cobol
+MULTIPLY NUM1 BY NUM2
+```
+
+This means:
+
+```text
+NUM2 = NUM2 * NUM1
+```
+
+### Using GIVING
+
+We can also store the result in a separate variable.
+
+```cobol
+MULTIPLY NUM1 BY NUM2 GIVING RESULT
+```
+
+This means:
+
+```text
+RESULT = NUM1 * NUM2
+```
+
+### Example
+
+```cobol
+01 NUM1 PIC 9(3) VALUE 100.
+01 NUM2 PIC 9(3) VALUE 200.
+01 RESULT PIC 9(5).
+
+MULTIPLY NUM1 BY NUM2 GIVING RESULT
+DISPLAY "RESULT: " RESULT
+```
+
+Output:
+
+```text
+RESULT: 20000
+```
+
+### Python equivalent
+
+```python
+result = num1 * num2
+```
+
+---
+
+# 5️⃣ DIVIDE — Division
+
+`DIVIDE` is used to divide numeric values.
+
+There are two important forms.
+
+### A. Using INTO
+
+```cobol
+DIVIDE NUM1 INTO NUM2
+```
+
+This means:
+
+```text
+NUM2 = NUM2 / NUM1
+```
+
+### B. Using BY and GIVING
+
+```cobol
+DIVIDE NUM1 BY NUM2 GIVING RESULT
+```
+
+This means:
+
+```text
+RESULT = NUM1 / NUM2
+```
+
+### Important distinction
+
+| COBOL statement | Calculation |
+|---|---|
+| `DIVIDE A INTO B` | `B / A` |
+| `DIVIDE A BY B GIVING C` | `A / B`, stored in C |
+
+**Remember:** The order of operands matters in division.
+
+---
+
+# 6️⃣ COMPUTE — General Arithmetic Expressions
+
+`COMPUTE` is especially useful when we want to perform multiple mathematical operations in one expression.
+
+### Syntax
+
+```cobol
+COMPUTE RESULT = expression
+```
+
+### Example
+
+```cobol
+01 A PIC 99 VALUE 10.
+01 B PIC 99 VALUE 20.
+01 C PIC 99 VALUE 5.
+01 RESULT PIC 999.
+
+COMPUTE RESULT = (A + B) * C
+DISPLAY "RESULT: " RESULT
+```
+
+Output:
+
+```text
+RESULT: 150
+```
+
+### Python equivalent
+
+```python
+result = (a + b) * c
+```
+
+### Important
+
+`COMPUTE` can be used for:
+
+- Addition
+- Subtraction
+- Multiplication
+- Division
+- Combined mathematical expressions
+
+It is useful when a calculation involves multiple operators.
+
+---
+
+# 7️⃣ Remainder (MODULUS)
+
+Remainder is the value left after division.
+
+For example:
+
+```text
+17 ÷ 5 = 3 remainder 2
+```
+
+In Python, we use `%` to calculate the remainder.
+
+### Python
+
+```python
+result = 17 % 5
+print(result)
+```
+
+Output:
+
+```text
+2
+```
+
+### COBOL
+
+In GnuCOBOL, we can use the `MOD` intrinsic function with `COMPUTE`.
+
+```cobol
+01 RESULT PIC 9.
+
+COMPUTE RESULT = FUNCTION MOD(17, 5)
+DISPLAY RESULT
+```
+
+Output:
+
+```text
+2
+```
+
+**Remember:** Python uses `%`, while COBOL can use `FUNCTION MOD()`.
+
+---
+
+# 8️⃣ Percentage Calculation
+
+Percentage is commonly used in marks, financial calculations and business applications.
+
+### Formula
+
+```text
+Percentage = (Obtained Marks / Total Marks) * 100
+```
+
+Suppose:
+
+```text
+Obtained Marks = 450
+Total Marks = 500
+```
+
+### COBOL Example
+
+```cobol
+IDENTIFICATION DIVISION.
+PROGRAM-ID. PERCENTAGE.
+
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+
+01 MARKS PIC 9(3) VALUE 450.
+01 TOTAL-MARKS PIC 9(3) VALUE 500.
+01 PERCENTAGE PIC 999V99.
+
+PROCEDURE DIVISION.
+
+    COMPUTE PERCENTAGE =
+        (MARKS / TOTAL-MARKS) * 100
+
+    DISPLAY "PERCENTAGE: " PERCENTAGE
+
+    STOP RUN.
+```
+
+### Understanding V
+
+In:
+
+```cobol
+01 PERCENTAGE PIC 999V99.
+```
+
+`V` represents an implied decimal point.
+
+It reserves two decimal positions but does not display an actual decimal point.
+
+To display a decimal point, we can use a numeric-edited field:
+
+```cobol
+01 DISPLAY-PERCENTAGE PIC ZZ9.99.
+```
+
+Then move the calculated percentage into that field before displaying it.
+
+### Python equivalent
+
+```python
+percentage = (450 / 500) * 100
+print(percentage)
+```
+
+Output:
+
+```text
+90.0
+```
+
+---
+
+# 9️⃣ Combining Arithmetic with Loops
+
+We can combine the arithmetic operations we learned today with the loops from Day 05 and Day 06.
+
+For example, we can print a multiplication table using `PERFORM`.
+
+### Example: Multiplication Table of 5
+
+```cobol
+IDENTIFICATION DIVISION.
+PROGRAM-ID. TABLE5.
+
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+
+01 NUM PIC 99 VALUE 5.
+01 I PIC 99 VALUE 1.
+01 RESULT PIC 99.
+
+PROCEDURE DIVISION.
+
+    PERFORM 10 TIMES
+
+        MULTIPLY NUM BY I GIVING RESULT
+
+        DISPLAY NUM " X " I " = " RESULT
+
+        ADD 1 TO I
+
+    END-PERFORM.
+
+    STOP RUN.
+```
+
+Output:
+
+```text
+05 X 01 = 05
+05 X 02 = 10
+05 X 03 = 15
+05 X 04 = 20
+05 X 05 = 25
+05 X 06 = 30
+05 X 07 = 35
+05 X 08 = 40
+05 X 09 = 45
+05 X 10 = 50
+```
+
+### How it works
+
+1. `PERFORM 10 TIMES` repeats the block ten times.
+2. `MULTIPLY NUM BY I GIVING RESULT` calculates the multiplication.
+3. `DISPLAY` prints the result.
+4. `ADD 1 TO I` increases the counter by one.
+5. `END-PERFORM` closes the loop.
+
+---
+
+# 🔟 Using PERFORM VARYING with Arithmetic
+
+We can also use `PERFORM VARYING`, which we learned on Day 06.
+
+### Example
+
+```cobol
+PERFORM VARYING I FROM 1 BY 1 UNTIL I > 10
+
+    MULTIPLY NUM BY I GIVING RESULT
+
+    DISPLAY NUM " X " I " = " RESULT
+
+END-PERFORM.
+```
+
+Notice that we don't need:
+
+```cobol
+ADD 1 TO I
+```
+
+because `PERFORM VARYING` automatically changes the counter according to the `BY` value.
+
+---
+
+# 1️⃣1️⃣ ACCEPT — Taking Input from the User
+
+Until now, we have mostly used hardcoded values in our programs.
+
+For example:
+
+```cobol
+01 NUM PIC 99 VALUE 7.
+```
+
+Here, the value of `NUM` is already defined as 7.
+
+But what if we want the user to enter a value while the program is running?
+
+COBOL provides the `ACCEPT` statement.
+
+### Syntax
+
+```cobol
+ACCEPT VARIABLE-NAME
+```
+
+It reads input from the user and stores it in the specified data item.
+
+### Example
+
+```cobol
+IDENTIFICATION DIVISION.
+PROGRAM-ID. INPUT01.
+
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+
+01 NUM PIC 99.
+
+PROCEDURE DIVISION.
+
+    DISPLAY "ENTER A NUMBER: "
+
+    ACCEPT NUM
+
+    DISPLAY "YOU ENTERED: " NUM
+
+    STOP RUN.
+```
+
+If the user enters:
+
+```text
+12
+```
+
+Output:
+
+```text
+ENTER A NUMBER:
+12
+YOU ENTERED: 12
+```
+
+### Python equivalent
+
+```python
+num = input("ENTER A NUMBER: ")
+print("YOU ENTERED:", num)
+```
+
+**Important:** The receiving variable must be declared with an appropriate `PIC` clause to hold the input.
+
+---
+
+# 1️⃣2️⃣ ACCEPT with Interactive Terminal
+
+When using VS Code, the Code Runner Output panel may not allow interactive input.
+
+The `ACCEPT` statement needs an interactive input source.
+
+Therefore, run the compiled program in the VS Code Integrated Terminal.
+
+Example:
+
+```powershell
+cobc -x input01.cob -o input01.exe
+```
+
+Then:
+
+```powershell
+.\input01.exe
+```
+
+### Remember
+
+- Code Runner Output panel → May not support interactive input.
+- Integrated Terminal → Supports interactive input.
+
+---
+
+# 1️⃣3️⃣ PIC Size Matters
+
+Today, we also encountered an important issue with numeric variable sizes.
+
+For example:
+
+```cobol
+01 I PIC 9.
+```
+
+`PIC 9` can hold only one numeric digit.
+
+It cannot represent the value 10.
+
+If a loop counter needs to reach 10, use:
+
+```cobol
+01 I PIC 99 VALUE 1.
+```
+
+### Quick Reference
+
+| PIC declaration | Numeric positions |
+|---|---:|
+| `PIC 9` | 1 |
+| `PIC 99` | 2 |
+| `PIC 9(3)` | 3 |
+| `PIC 9(5)` | 5 |
+
+Always make sure the receiving variable has enough positions to store the largest expected value.
+
+For example, the multiplication table of 12 reaches 120, so a two-digit result field is not sufficient.
+
+---
+
+# 1️⃣4️⃣ Python vs COBOL — Arithmetic Comparison
+
+| Python | COBOL |
+|---|---|
+| `a + b` | `ADD A TO B` |
+| `a - b` | `SUBTRACT A FROM B` |
+| `a * b` | `MULTIPLY A BY B` |
+| `a / b` | `DIVIDE` |
+| `a % b` | `FUNCTION MOD(A, B)` |
+| `result = expression` | `COMPUTE RESULT = expression` |
+| `input()` | `ACCEPT` |
+| `print()` | `DISPLAY` |
+| `i += 1` | `ADD 1 TO I` |
+
+The mathematical concepts are similar, but COBOL uses its own statements and syntax.
+
+---
+
+# 🧪 1️⃣5️⃣ Day 07 Practice
+
+### Task 1 — Arithmetic Operations
+
+Create a program that uses:
+
+- `ADD`
+- `SUBTRACT`
+- `MULTIPLY`
+- `DIVIDE`
+
+Display the result of each operation.
+
+**Completed:** Practised all four arithmetic operations.
+
+### Task 2 — Multiplication Table
+
+Write a program that prints the multiplication table of 7 from 1 to 10.
+
+Use:
+
+- `PERFORM 10 TIMES`
+- `MULTIPLY`
+- `DISPLAY`
+- `ADD 1 TO I`
+
+**Completed:** Successfully wrote and executed the program.
+
+### Task 3 — User Input Challenge
+
+Modify the multiplication-table program so that the user can enter the number whose table should be printed.
+
+For example, if the user enters 12:
+
+```text
+12 X 1 = 12
+12 X 2 = 24
+12 X 3 = 36
+...
+12 X 10 = 120
+```
+
+Hint:
+
+```cobol
+ACCEPT NUM
+```
+
+**Status:** `ACCEPT` introduced. Full input-based multiplication-table challenge still pending.
+
+---
+
+# 🎯 DAY 07 SUMMARY
+
+Today's important concepts:
+
+```text
+ADD
+  ↓
+Addition
+
+SUBTRACT
+  ↓
+Subtraction
+
+MULTIPLY
+  ↓
+Multiplication
+
+DIVIDE
+  ↓
+Division
+
+COMPUTE
+  ↓
+Mathematical expressions
+
+FUNCTION MOD
+  ↓
+Remainder calculation
+
+ACCEPT
+  ↓
+Take input from the user
+
+PERFORM
+  ↓
+Repeat calculations using loops
+```
+
+### Most Important Syntax to Remember
+
+```cobol
+ADD A TO B
+
+SUBTRACT A FROM B
+
+MULTIPLY A BY B GIVING RESULT
+
+DIVIDE A BY B GIVING RESULT
+
+COMPUTE RESULT = (A + B) * C
+
+COMPUTE RESULT = FUNCTION MOD(A, B)
+
+ACCEPT VARIABLE-NAME
+```
+
+### What I Learned Today
+
+- Arithmetic operations in COBOL.
+- How to use `COMPUTE` for mathematical expressions.
+- How to calculate remainders using `FUNCTION MOD`.
+- How to calculate percentages.
+- How to combine multiplication with loops.
+- How to take user input using `ACCEPT`.
+- Why numeric variable size matters when working with loops and calculations.
+
+**🔥 Day 07 = Arithmetic Operations + COMPUTE + MOD + ACCEPT + Loops.**

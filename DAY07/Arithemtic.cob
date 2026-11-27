@@ -1,0 +1,17 @@
+       IDENTIFICATION DIVISION. 
+       PROGRAM-ID. Arithemtic.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 NUM1 PIC 9(5) VALUE 100.
+       01 NUM2 PIC 9(5) VALUE 200.
+       PROCEDURE DIVISION.
+           ADD NUM1 TO NUM2 
+           DISPLAY "RESULT: " NUM2
+           SUBTRACT NUM1 FROM NUM2
+           DISPLAY "RESULT: " NUM2
+           MULTIPLY NUM1 BY NUM2
+           DISPLAY "RESULT: " NUM2
+           DIVIDE NUM2 BY NUM1 GIVING NUM2
+           DISPLAY "RESULT: " NUM2
+           STOP RUN.
+           

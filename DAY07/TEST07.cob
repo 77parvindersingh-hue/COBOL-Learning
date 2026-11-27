@@ -1,0 +1,16 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. TEST01.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 NUM PIC 99 VALUE 7.
+       01 I PIC 99 VALUE 1.
+       01 RESULT PIC 99.
+       PROCEDURE DIVISION.
+           PERFORM 10 TIMES
+           MULTIPLY NUM BY I GIVING RESULT
+           DISPLAY NUM "X" I "=" RESULT
+           ADD 1 TO I 
+           END-PERFORM
+           STOP RUN.
+           
