@@ -3274,3 +3274,186 @@ ACCEPT VARIABLE-NAME
 - Why numeric variable size matters when working with loops and calculations.
 
 **🔥 Day 07 = Arithmetic Operations + COMPUTE + MOD + ACCEPT + Loops.**
+# Day 08 — Paragraphs and Modular Programming in COBOL
+
+## 1. What is a Paragraph?
+
+A paragraph is a named block of instructions inside the `PROCEDURE DIVISION` of a COBOL program.
+
+Paragraphs help organize a program into smaller parts, making the code easier to read and maintain.
+
+Example:
+
+```cobol
+       PROCEDURE DIVISION.
+           DISPLAY "HELLO"
+           PERFORM GREETING
+           STOP RUN.
+
+       GREETING.
+           DISPLAY "WELCOME TO COBOL".
+```
+
+- `GREETING.` defines a paragraph.
+- `PERFORM GREETING` calls and executes that paragraph.
+- After the paragraph finishes, execution returns to the statement after the `PERFORM`.
+
+## 2. Calling a Paragraph Using PERFORM
+
+`PERFORM paragraph-name` runs the instructions in the named paragraph.
+
+Example:
+
+```cobol
+           PERFORM INPUT-NUMBER
+           PERFORM CALCULATE
+           PERFORM DISPLAY-RESULT
+```
+
+These statements call each paragraph in sequence. Once each paragraph finishes, execution continues with the next statement in the main flow.
+
+## 3. Organizing a Program into Paragraphs
+
+Instead of writing all instructions in one long block, we can separate tasks into paragraphs.
+
+For example:
+
+- `INPUT-NUMBER` — takes input from the user.
+- `CALCULATE` — performs calculations.
+- `DISPLAY-RESULT` — displays the output.
+
+This makes the program easier to understand and organize.
+
+## 4. Example: Calculate the Square and Cube of a Number
+
+```cobol
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. TEST08.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 NUM PIC 9999.
+       01 SQUARE PIC 99999999.
+       01 CUBE PIC 999999999.
+
+       PROCEDURE DIVISION.
+           DISPLAY "PROGRAM STARTED"
+           PERFORM INPUT-NUMBER
+           PERFORM CALCULATE
+           PERFORM DISPLAY-RESULT
+           STOP RUN.
+
+       INPUT-NUMBER.
+           DISPLAY "ENTER A NUMBER: "
+           ACCEPT NUM
+           DISPLAY "YOU ENTERED: " NUM.
+
+       CALCULATE.
+           MULTIPLY NUM BY NUM GIVING SQUARE
+           MULTIPLY SQUARE BY NUM GIVING CUBE.
+
+       DISPLAY-RESULT.
+           DISPLAY "SQUARE: " SQUARE
+           DISPLAY "CUBE: " CUBE
+           DISPLAY "PROGRAM FINISHED".
+```
+
+### Sample Output (input: 5)
+
+```text
+PROGRAM STARTED
+ENTER A NUMBER:
+5
+YOU ENTERED: 0005
+SQUARE: 00000025
+CUBE: 000000125
+PROGRAM FINISHED
+```
+
+## 5. Understanding the Program
+
+### INPUT-NUMBER
+
+```cobol
+       INPUT-NUMBER.
+           DISPLAY "ENTER A NUMBER: "
+           ACCEPT NUM
+           DISPLAY "YOU ENTERED: " NUM.
+```
+
+This paragraph asks the user for a number, stores the input in `NUM`, and displays it.
+
+### CALCULATE
+
+```cobol
+       CALCULATE.
+           MULTIPLY NUM BY NUM GIVING SQUARE
+           MULTIPLY SQUARE BY NUM GIVING CUBE.
+```
+
+- The first multiplication calculates the square: `NUM × NUM`.
+- The second multiplication calculates the cube: `SQUARE × NUM`.
+- Separate variables are used so the original value of `NUM` is not overwritten.
+
+### DISPLAY-RESULT
+
+```cobol
+       DISPLAY-RESULT.
+           DISPLAY "SQUARE: " SQUARE
+           DISPLAY "CUBE: " CUBE
+           DISPLAY "PROGRAM FINISHED".
+```
+
+This paragraph displays the results and a finishing message.
+
+## 6. Important Things Learned
+
+| Concept | Meaning |
+|---|---|
+| Paragraph | A named block of instructions inside `PROCEDURE DIVISION` |
+| `paragraph-name.` | Defines a paragraph; the name is followed by a period |
+| `PERFORM paragraph-name` | Executes a named paragraph |
+| Multiple `PERFORM` calls | Allows different tasks to be executed in sequence |
+| Separate paragraphs | Organize a program into smaller, understandable parts |
+| Separate result variables | Preserve the original input when storing calculations |
+
+## 7. Common Mistakes to Avoid
+
+- **Missing variable declarations:** Every variable used in the program must be declared in `WORKING-STORAGE SECTION` (or another appropriate data section).
+- **Typographical errors in variable names:** For example, writing `CUB` instead of `CUBE` can cause an error if `CUB` is not declared.
+- **Overwriting the original input:** Storing a calculation back into the input variable can change the original number. Use separate variables when you need to retain the original input.
+- **Paragraph names and periods:** Define paragraph names with a period, such as `CALCULATE.`; call them without a period, such as `PERFORM CALCULATE`.
+
+## 8. Compiling and Running in the VS Code Integrated Terminal
+
+Navigate to the program folder:
+
+```powershell
+cd "C:\Users\ASUS\Desktop\COBAL\DAY08"
+```
+
+Compile:
+
+```powershell
+cobc -x TEST08.cob -o TEST08.exe
+```
+
+Run:
+
+```powershell
+.\TEST08.exe
+```
+
+Programs that use `ACCEPT` for keyboard input should be run in an interactive terminal.
+
+---
+
+## Day 08 Practice
+
+Write a program with three paragraphs:
+
+1. `INPUT-NUMBER` — accept a number from the user.
+2. `CALCULATE` — calculate its square and cube.
+3. `DISPLAY-RESULT` — display both results.
+
+Call each paragraph from the main `PROCEDURE DIVISION` using `PERFORM`.
