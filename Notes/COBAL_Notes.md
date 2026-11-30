@@ -3457,3 +3457,209 @@ Write a program with three paragraphs:
 3. `DISPLAY-RESULT` — display both results.
 
 Call each paragraph from the main `PROCEDURE DIVISION` using `PERFORM`.
+# Day 09 — Alphanumeric Data and STRING in COBOL
+
+## 1. What is `PIC X`?
+
+Until now, we mostly used `PIC 9` for numeric data.
+
+COBOL also provides `PIC X`, which is used to store alphanumeric data such as letters, text, numbers treated as text, and symbols.
+
+| Declaration | Purpose | Example |
+|---|---|---|
+| `PIC 9` | Numeric digit | `7` |
+| `PIC 999` | 3 numeric digits | `125` |
+| `PIC X` | 1 character | `A` |
+| `PIC X(10)` | Up to 10 characters | `COBOL` |
+
+Example:
+
+```cobol
+       01 NAME PIC X(20).
+```
+
+This creates a variable capable of storing 20 character positions.
+
+- `X` represents alphanumeric data.
+- `(20)` specifies the number of character positions allocated.
+
+---
+
+## 2. Understanding `PIC X(n)`
+
+When we declare:
+
+```cobol
+       01 FIRST-NAME PIC X(20).
+```
+
+We allocate 20 character positions to `FIRST-NAME`.
+
+If we enter `PARVINDER`, the remaining positions are padded with spaces.
+
+This is because COBOL uses fixed-length fields for such declarations.
+
+---
+
+## 3. What is `STRING`?
+
+`STRING` is a COBOL statement used to combine multiple pieces of data into a single destination field.
+
+For example, we can combine a first name and last name into one variable.
+
+```cobol
+       STRING FIRST-NAME DELIMITED BY SIZE
+              LAST-NAME DELIMITED BY SIZE
+              INTO FULL-NAME
+       END-STRING
+```
+
+This combines the contents of `FIRST-NAME` and `LAST-NAME` and stores the result in `FULL-NAME`.
+
+---
+
+## 4. Understanding the STRING Statement
+
+| Part | Meaning |
+|---|---|
+| `STRING` | Begins the string-combination operation |
+| `FIRST-NAME` | First piece of data |
+| `DELIMITED BY SIZE` | Uses the entire declared field size |
+| `LAST-NAME` | Second piece of data |
+| `INTO FULL-NAME` | Stores the combined data in the destination field |
+| `END-STRING` | Ends the STRING operation |
+
+### What does `DELIMITED BY SIZE` mean?
+
+`DELIMITED BY SIZE` tells COBOL to use the entire declared size of the field.
+
+For example, if `FIRST-NAME` is declared as `PIC X(20)`, all 20 character positions are used, including trailing spaces.
+
+Therefore, combining two fields with `DELIMITED BY SIZE` may result in extra spaces between the names.
+
+---
+
+## 5. Example Program — Combining First and Last Name
+
+```cobol
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. TEST09.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 FIRST-NAME PIC X(20).
+       01 LAST-NAME PIC X(20).
+       01 FULL-NAME PIC X(40).
+
+       PROCEDURE DIVISION.
+
+           DISPLAY "PROGRAM STARTED"
+           PERFORM INPUT-NAME
+           PERFORM COMBINE-NAME
+           PERFORM DISPLAY-NAME
+           DISPLAY "PROGRAM FINISHED"
+           STOP RUN.
+
+       INPUT-NAME.
+           DISPLAY "ENTER FIRST NAME: "
+           ACCEPT FIRST-NAME
+           DISPLAY "ENTER LAST NAME: "
+           ACCEPT LAST-NAME.
+
+       COMBINE-NAME.
+           STRING FIRST-NAME DELIMITED BY SIZE
+                  LAST-NAME DELIMITED BY SIZE
+                  INTO FULL-NAME
+           END-STRING.
+
+       DISPLAY-NAME.
+           DISPLAY "FULL NAME: " FULL-NAME.
+```
+
+---
+
+## 6. Understanding the Program
+
+### INPUT-NAME
+
+```cobol
+       INPUT-NAME.
+           DISPLAY "ENTER FIRST NAME: "
+           ACCEPT FIRST-NAME
+           DISPLAY "ENTER LAST NAME: "
+           ACCEPT LAST-NAME.
+```
+
+This paragraph:
+
+- Asks the user for the first name.
+- Stores the input in `FIRST-NAME`.
+- Asks the user for the last name.
+- Stores the input in `LAST-NAME`.
+
+### COMBINE-NAME
+
+```cobol
+       COMBINE-NAME.
+           STRING FIRST-NAME DELIMITED BY SIZE
+                  LAST-NAME DELIMITED BY SIZE
+                  INTO FULL-NAME
+           END-STRING.
+```
+
+This paragraph combines the first name and last name into `FULL-NAME`.
+
+### DISPLAY-NAME
+
+```cobol
+       DISPLAY-NAME.
+           DISPLAY "FULL NAME: " FULL-NAME.
+```
+
+This paragraph displays the combined name.
+
+---
+
+## 7. Important Things Learned
+
+| Concept | Meaning |
+|---|---|
+| `PIC X` | Stores alphanumeric data |
+| `PIC X(n)` | Allocates n character positions |
+| `STRING` | Combines multiple data fields |
+| `DELIMITED BY SIZE` | Uses the entire declared field size |
+| `INTO` | Specifies the destination field |
+| `END-STRING` | Terminates the STRING operation |
+| `PERFORM paragraph-name` | Executes a paragraph |
+
+---
+
+## 8. Common Mistakes to Avoid
+
+- **Incorrect field sizes:** Ensure the destination variable is large enough to hold the combined data.
+- **Extra spaces:** `DELIMITED BY SIZE` uses the entire declared size, including trailing spaces.
+- **Missing `END-STRING`:** The STRING operation must be terminated.
+- **Variable name spelling:** Ensure variable names are consistently spelled.
+- **Incorrect paragraph calls:** Define paragraphs correctly and call them using `PERFORM`.
+
+---
+
+## 9. Day 09 Practice
+
+Build a Student Full Name Program.
+
+Create three paragraphs:
+
+1. `INPUT-NAME` — accept first name and last name.
+2. `COMBINE-NAME` — use `STRING` to combine both names.
+3. `DISPLAY-NAME` — display the full name.
+
+### Requirements
+
+- Use `PIC X` for name variables.
+- Use `STRING`.
+- Use `DELIMITED BY SIZE`.
+- Use `INTO`.
+- Use `END-STRING`.
+- Call all three paragraphs using `PERFORM`.
+
