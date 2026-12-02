@@ -4071,3 +4071,252 @@ Concepts practised:
 **Day 11 Status: COMPLETED**
 
 **Next: Day 12 – INITIALIZE and Data Handling**
+# Day 12 – INITIALIZE Statement and Data Handling
+
+## 1. Introduction to INITIALIZE
+
+The `INITIALIZE` statement in COBOL is used to reset variables to their default initial values.
+
+It is particularly useful when processing multiple records and preparing variables for fresh data.
+
+### Syntax
+
+```cobol
+       INITIALIZE VARIABLE-NAME.
+```
+
+Multiple variables can also be initialized together:
+
+```cobol
+       INITIALIZE STUDENT-NAME
+                  COLLEGE-NAME
+                  MARKS.
+```
+
+## 2. Default Values of INITIALIZE
+
+The default value depends on the variable's data type.
+
+| Variable type | Example | Initial value |
+|---|---|---|
+| Alphanumeric | `PIC X(20)` | Spaces |
+| Numeric | `PIC 999` | Zeroes |
+
+Example:
+
+```cobol
+       01 STUDENT-NAME PIC X(20).
+       01 MARKS PIC 999.
+
+       INITIALIZE STUDENT-NAME MARKS.
+```
+
+After initialization:
+
+- `STUDENT-NAME` contains spaces.
+- `MARKS` contains `000`.
+
+## 3. Why Do We Need INITIALIZE?
+
+Imagine a student registration program that processes multiple students.
+
+After processing the first student, the variables still contain the first student's information.
+
+Before entering another student's details, we can reset the variables using `INITIALIZE`.
+
+This helps prevent old data from remaining in fields that are not completely overwritten by new input.
+
+**Example:**
+
+First student:
+
+```text
+NAME: PARVINDER
+COLLEGE: GTBIT
+MARKS: 085
+```
+
+After initialization:
+
+```text
+NAME: [                    ]
+COLLEGE: [                              ]
+MARKS: 000
+```
+
+Second student:
+
+```text
+NAME: RAHUL SHARMA
+COLLEGE: ABC COLLEGE
+MARKS: 092
+```
+
+## 4. INITIALIZE vs MOVE
+
+Both statements can assign values to variables, but their purposes are different.
+
+| INITIALIZE | MOVE |
+|---|---|
+| Resets variables to default values | Assigns a specified value |
+| Numeric fields become zero | You specify the numeric value |
+| Alphanumeric fields become spaces | You specify the character value |
+| Can reset multiple variables together | Can assign values to multiple destinations |
+
+Examples:
+
+```cobol
+       INITIALIZE STUDENT-NAME MARKS.
+```
+
+Equivalent for these simple fields:
+
+```cobol
+       MOVE SPACES TO STUDENT-NAME
+       MOVE ZERO TO MARKS.
+```
+
+## 5. Complete Program – Student Record Reset
+
+This program accepts student information, displays it, resets the variables and accepts another student's information.
+
+```cobol
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. DAY12.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+
+       01 STD-NAME PIC X(20).
+       01 CLG-NAME PIC X(30).
+       01 MARKS PIC 999.
+
+       PROCEDURE DIVISION.
+
+           DISPLAY "PROGRAM STARTED"
+
+           PERFORM INPUT-DATA
+           PERFORM DISPLAY-DATA
+           PERFORM RESET-DATA
+           PERFORM DISPLAY-RESET
+
+           PERFORM INPUT-DATA
+           PERFORM DISPLAY-DATA
+
+           STOP RUN.
+
+       INPUT-DATA.
+           DISPLAY "ENTER STUDENT NAME: "
+           ACCEPT STD-NAME
+           DISPLAY "ENTER CLG NAME: "
+           ACCEPT CLG-NAME
+           DISPLAY "ENTER MARKS: "
+           ACCEPT MARKS.
+
+       DISPLAY-DATA.
+           DISPLAY "STUDENT NAME: " STD-NAME
+           DISPLAY "CLG NAME: " CLG-NAME
+           DISPLAY "MARKS: " MARKS.
+
+       RESET-DATA.
+           INITIALIZE STD-NAME
+                      CLG-NAME
+                      MARKS.
+
+       DISPLAY-RESET.
+           DISPLAY "STUDENT NAME: [" STD-NAME "]"
+           DISPLAY "CLG NAME: [" CLG-NAME "]"
+           DISPLAY "MARKS: " MARKS.
+```
+
+## 6. Understanding the Program Flow
+
+The program follows this sequence:
+
+1. Accept the first student's information.
+2. Display the first student's information.
+3. Initialize all variables.
+4. Display the reset values.
+5. Accept the second student's information.
+6. Display the second student's information.
+7. Stop the program.
+
+The same variables and paragraphs are reused for both students.
+
+## 7. Sample Input and Output
+
+**First student input:**
+
+```text
+ENTER STUDENT NAME:
+PARVINDER
+
+ENTER CLG NAME:
+GTBIT
+
+ENTER MARKS:
+85
+```
+
+**After displaying and resetting:**
+
+```text
+STUDENT NAME: PARVINDER
+CLG NAME: GTBIT
+MARKS: 085
+
+STUDENT NAME: [                    ]
+CLG NAME: [                              ]
+MARKS: 000
+```
+
+**Second student input:**
+
+```text
+ENTER STUDENT NAME:
+RAHUL SHARMA
+
+ENTER CLG NAME:
+ABC COLLEGE
+
+ENTER MARKS:
+92
+```
+
+**Second student output:**
+
+```text
+STUDENT NAME: RAHUL SHARMA
+CLG NAME: ABC COLLEGE
+MARKS: 092
+```
+
+## 8. Important Points to Remember
+
+1. `INITIALIZE` resets variables to their default initial values.
+2. `PIC X` fields are initialized with spaces.
+3. Numeric `PIC 9` fields are initialized with zeroes.
+4. `INITIALIZE` does not delete information from a file or database.
+5. It resets the specified variables in the program's working memory.
+6. The same variables can be reused after initialization.
+7. Paragraphs and `PERFORM` help organise repeated operations.
+
+## 9. Day 12 Learning Summary
+
+Concepts covered:
+
+- `INITIALIZE`
+- `PIC X`
+- `PIC 9`
+- `MOVE SPACES`
+- `MOVE ZERO`
+- `ACCEPT`
+- `DISPLAY`
+- Paragraphs
+- `PERFORM`
+- Reusing variables
+- Basic student record processing
+
+**Day 12 Status: COMPLETED**
+
+**Next: Day 13 – 88-Level Condition Names**
