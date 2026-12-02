@@ -3820,3 +3820,254 @@ Concepts covered:
 **Day 10 Status: COMPLETED**
 
 **Next:** Day 11 – Practical STRING and UNSTRING practice.
+# Day 11 – Practical STRING and UNSTRING Operations
+
+## 1. Introduction
+
+Today we practised combining and splitting text fields using two important COBOL statements:
+
+- `STRING` – combines multiple fields into one field.
+- `UNSTRING` – separates one field into multiple fields.
+
+These statements are useful when working with names, usernames, student information and other text data.
+
+## 2. STRING Statement
+
+The `STRING` statement combines multiple character fields into a single destination field.
+
+### Syntax
+
+```cobol
+       STRING VARIABLE-1 DELIMITED BY SIZE
+              VARIABLE-2 DELIMITED BY SIZE
+              INTO DESTINATION-VARIABLE
+       END-STRING.
+```
+
+### Example
+
+```cobol
+       01 FIRST-NAME PIC X(10).
+       01 LAST-NAME PIC X(10).
+       01 FULL-NAME PIC X(25).
+```
+
+```cobol
+       STRING FIRST-NAME DELIMITED BY SPACE
+              " " DELIMITED BY SIZE
+              LAST-NAME DELIMITED BY SPACE
+              INTO FULL-NAME
+       END-STRING.
+```
+
+If the input is:
+
+```text
+FIRST-NAME = PARVINDER
+LAST-NAME  = BAGGA
+```
+
+The result is:
+
+```text
+FULL-NAME = PARVINDER BAGGA
+```
+
+## 3. DELIMITED BY SPACE
+
+`DELIMITED BY SPACE` tells COBOL to stop reading a source field when it encounters a space.
+
+It is useful when combining fixed-length character fields because it avoids copying unnecessary trailing spaces.
+
+Example:
+
+```cobol
+       STRING FIRST-NAME DELIMITED BY SPACE
+              LAST-NAME DELIMITED BY SPACE
+              INTO FULL-NAME
+       END-STRING.
+```
+
+If `FIRST-NAME` contains `JOHN` in a field of `PIC X(10)`, only `JOHN` is included before moving to the next source field.
+
+## 4. DELIMITED BY SIZE
+
+`DELIMITED BY SIZE` tells COBOL to use the entire declared length of the source field.
+
+Example:
+
+```cobol
+       STRING FIRST-NAME DELIMITED BY SIZE
+              LAST-NAME DELIMITED BY SIZE
+              INTO FULL-NAME
+       END-STRING.
+```
+
+If `FIRST-NAME` is `PIC X(10)` and contains `JOHN`, all 10 character positions are included, including trailing spaces.
+
+### Difference
+
+| DELIMITED BY SPACE | DELIMITED BY SIZE |
+|---|---|
+| Stops at the first space | Uses the entire field |
+| Useful for combining words without trailing spaces | Useful when the complete fixed-length field is required |
+
+## 5. UNSTRING Statement
+
+The `UNSTRING` statement separates a single character field into multiple destination fields.
+
+### Syntax
+
+```cobol
+       UNSTRING SOURCE-VARIABLE
+           DELIMITED BY SPACE
+           INTO VARIABLE-1
+                VARIABLE-2
+       END-UNSTRING.
+```
+
+### Example
+
+```cobol
+       UNSTRING FULL-NAME
+           DELIMITED BY SPACE
+           INTO FIRST-NAME
+                LAST-NAME
+       END-UNSTRING.
+```
+
+If `FULL-NAME` contains:
+
+```text
+PARVINDER BAGGA
+```
+
+The result is:
+
+```text
+FIRST-NAME = PARVINDER
+LAST-NAME  = BAGGA
+```
+
+## 6. Complete Program – Student Information Formatter
+
+This program accepts a student's first name, last name and college name. It combines the names using `STRING`, separates them again using `UNSTRING`, and displays the information.
+
+```cobol
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. DAY11.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+
+       01 FIRST-NAME PIC X(10).
+       01 LAST-NAME PIC X(10).
+       01 FULL-NAME PIC X(25).
+       01 COLLEGE-NAME PIC X(30).
+       01 NEW-FIRST PIC X(10).
+       01 NEW-LAST PIC X(10).
+
+       PROCEDURE DIVISION.
+
+           DISPLAY "PROGRAM STARTED"
+
+           PERFORM INPUT-DATA
+           PERFORM COMBINE-NAME
+           PERFORM SPLIT-NAME
+           PERFORM DISPLAY-DATA
+
+           STOP RUN.
+
+       INPUT-DATA.
+           DISPLAY "ENTER FIRST NAME: "
+           ACCEPT FIRST-NAME
+           DISPLAY "ENTER LAST NAME: "
+           ACCEPT LAST-NAME
+           DISPLAY "ENTER COLLEGE NAME: "
+           ACCEPT COLLEGE-NAME.
+
+       COMBINE-NAME.
+           STRING FIRST-NAME DELIMITED BY SPACE
+                  " " DELIMITED BY SIZE
+                  LAST-NAME DELIMITED BY SPACE
+                  INTO FULL-NAME
+           END-STRING.
+
+       SPLIT-NAME.
+           UNSTRING FULL-NAME
+               DELIMITED BY SPACE
+               INTO NEW-FIRST NEW-LAST
+           END-UNSTRING.
+
+       DISPLAY-DATA.
+           DISPLAY "FULL NAME: " FULL-NAME
+           DISPLAY "FIRST NAME: " NEW-FIRST
+           DISPLAY "LAST NAME: " NEW-LAST
+           DISPLAY "COLLEGE NAME: " COLLEGE-NAME.
+```
+
+## 7. Sample Input and Output
+
+**Input:**
+
+```text
+ENTER FIRST NAME: PARVINDER
+ENTER LAST NAME: BAGGA
+ENTER COLLEGE NAME: GTBIT
+```
+
+**Output:**
+
+```text
+PROGRAM STARTED
+FULL NAME: PARVINDER BAGGA
+FIRST NAME: PARVINDER
+LAST NAME: BAGGA
+COLLEGE NAME: GTBIT
+```
+
+## 8. Paragraphs and PERFORM
+
+The program uses four paragraphs:
+
+| Paragraph | Purpose |
+|---|---|
+| `INPUT-DATA` | Accepts student information |
+| `COMBINE-NAME` | Combines first and last names |
+| `SPLIT-NAME` | Separates the combined name |
+| `DISPLAY-DATA` | Displays the final information |
+
+`PERFORM` executes each paragraph in the required order.
+
+## 9. Important Points to Remember
+
+1. `STRING` combines multiple text fields.
+2. `UNSTRING` separates a text field into multiple fields.
+3. `DELIMITED BY SPACE` stops at a space.
+4. `DELIMITED BY SIZE` uses the complete declared field length.
+5. `INTO` specifies the destination variable.
+6. `END-STRING` closes the STRING statement.
+7. `END-UNSTRING` closes the UNSTRING statement.
+8. `PIC X(n)` declares an alphanumeric field of fixed length.
+9. Paragraphs and `PERFORM` help organise programs into smaller sections.
+
+## 10. Day 11 Learning Summary
+
+Concepts practised:
+
+- `STRING`
+- `UNSTRING`
+- `DELIMITED BY SPACE`
+- `DELIMITED BY SIZE`
+- `INTO`
+- `END-STRING`
+- `END-UNSTRING`
+- `PIC X`
+- `ACCEPT`
+- `DISPLAY`
+- Paragraphs
+- `PERFORM`
+
+**Day 11 Status: COMPLETED**
+
+**Next: Day 12 – INITIALIZE and Data Handling**

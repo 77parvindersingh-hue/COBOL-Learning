@@ -1,0 +1,48 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. DAY11.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+
+       01 FIRST-NAME PIC X(10).
+       01 LAST-NAME PIC X(10).
+       01 FULL-NAME PIC X(25).
+
+       01 NEW-FIRST PIC X(10).
+       01 NEW-LAST PIC X(10).
+
+       PROCEDURE DIVISION.
+
+           DISPLAY "PROGRAM STARTED"
+
+           PERFORM INPUT-DATA
+           PERFORM COMBINE-NAME
+           PERFORM SPLIT-NAME
+           PERFORM DISPLAY-DATA
+
+           STOP RUN.
+
+       INPUT-DATA.
+           DISPLAY "ENTER FIRST NAME: "
+           ACCEPT FIRST-NAME
+           DISPLAY "ENTER LAST NAME: "
+           ACCEPT LAST-NAME.
+
+       COMBINE-NAME.
+           STRING FIRST-NAME DELIMITED BY SPACE
+                  " " DELIMITED BY SIZE
+                  LAST-NAME DELIMITED BY SPACE
+                  INTO FULL-NAME
+           END-STRING.
+
+       SPLIT-NAME.
+           UNSTRING FULL-NAME
+               DELIMITED BY SPACE
+               INTO NEW-FIRST NEW-LAST
+           END-UNSTRING.
+
+       DISPLAY-DATA.
+           DISPLAY "FULL NAME: " FULL-NAME
+           DISPLAY "FIRST NAME: " NEW-FIRST
+           DISPLAY "LAST NAME: " NEW-LAST.
+           
