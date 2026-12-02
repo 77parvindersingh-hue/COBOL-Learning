@@ -3663,3 +3663,160 @@ Create three paragraphs:
 - Use `END-STRING`.
 - Call all three paragraphs using `PERFORM`.
 
+# Day 10 – UNSTRING Statement in COBOL
+
+## 1. Introduction to UNSTRING
+
+The `UNSTRING` statement is used to split a single character field into multiple smaller fields based on a specified delimiter.
+
+For example:
+
+```text
+FULL-NAME = "PARVINDER BAGGA"
+```
+
+Using `UNSTRING`, we can separate it into:
+
+```text
+FIRST-NAME = "PARVINDER"
+LAST-NAME  = "BAGGA"
+```
+
+**Remember:**
+- `STRING` combines multiple fields into one.
+- `UNSTRING` separates one field into multiple fields.
+
+## 2. Syntax of UNSTRING
+
+```cobol
+       UNSTRING SOURCE-VARIABLE
+           DELIMITED BY SPACE
+           INTO VARIABLE-1
+                VARIABLE-2
+       END-UNSTRING.
+```
+
+### Explanation
+
+| Keyword | Purpose |
+|---|---|
+| `UNSTRING` | Starts the splitting operation |
+| `SOURCE-VARIABLE` | Contains the original text |
+| `DELIMITED BY SPACE` | Splits text wherever a space occurs |
+| `INTO` | Specifies the destination variables |
+| `END-UNSTRING` | Ends the UNSTRING statement |
+
+**Important:** Do not put a period before `END-UNSTRING`. Put it after the statement is complete.
+
+## 3. PIC X – Alphanumeric Variables
+
+`PIC X` is used to store character data, including letters, numbers and special characters.
+
+Examples:
+
+```cobol
+       01 FULL-NAME PIC X(40).
+       01 FIRST-NAME PIC X(20).
+       01 LAST-NAME PIC X(20).
+```
+
+- `FULL-NAME` can store up to 40 characters.
+- `FIRST-NAME` can store up to 20 characters.
+- `LAST-NAME` can store up to 20 characters.
+
+## 4. Complete Program – Username Splitter
+
+```cobol
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. DAY10.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+
+       01 FULL-NAME PIC X(40).
+       01 FIRST-NAME PIC X(20).
+       01 LAST-NAME PIC X(20).
+
+       PROCEDURE DIVISION.
+
+           DISPLAY "PROGRAM STARTED"
+           PERFORM INPUT-NAME
+           PERFORM SPLIT-NAME
+           PERFORM DISPLAY-NAME
+           DISPLAY "PROGRAM ENDED"
+
+           STOP RUN.
+
+       INPUT-NAME.
+           DISPLAY "ENTER FULL NAME (FIRST LAST): "
+           ACCEPT FULL-NAME.
+
+       SPLIT-NAME.
+           UNSTRING FULL-NAME
+               DELIMITED BY SPACE
+               INTO FIRST-NAME LAST-NAME
+           END-UNSTRING.
+
+       DISPLAY-NAME.
+           DISPLAY "FIRST NAME: " FIRST-NAME
+           DISPLAY "LAST NAME: " LAST-NAME.
+```
+
+## 5. Sample Input and Output
+
+**Input:**
+
+```text
+ENTER FULL NAME (FIRST LAST):
+PARVINDER BAGGA
+```
+
+**Output:**
+
+```text
+PROGRAM STARTED
+FIRST NAME: PARVINDER
+LAST NAME: BAGGA
+PROGRAM ENDED
+```
+
+## 6. Paragraphs and PERFORM
+
+The program uses three paragraphs:
+
+| Paragraph | Responsibility |
+|---|---|
+| `INPUT-NAME` | Accepts the complete name |
+| `SPLIT-NAME` | Separates the first and last names |
+| `DISPLAY-NAME` | Displays both names |
+
+The `PERFORM` statement executes the specified paragraph.
+
+This makes the program modular and easier to understand.
+
+## 7. Important Points to Remember
+
+1. `UNSTRING` separates a character field into multiple fields.
+2. `DELIMITED BY SPACE` uses a space as the separator.
+3. `INTO` specifies where the separated values should be stored.
+4. `END-UNSTRING` closes the UNSTRING statement.
+5. `PIC X(n)` defines an alphanumeric field with a fixed length of `n` characters.
+6. Paragraphs help divide a program into smaller logical sections.
+
+## 8. Day 10 Learning Summary
+
+Concepts covered:
+
+- `UNSTRING`
+- `DELIMITED BY SPACE`
+- `INTO`
+- `END-UNSTRING`
+- `PIC X`
+- `ACCEPT`
+- `DISPLAY`
+- Paragraphs
+- `PERFORM`
+
+**Day 10 Status: COMPLETED**
+
+**Next:** Day 11 – Practical STRING and UNSTRING practice.
