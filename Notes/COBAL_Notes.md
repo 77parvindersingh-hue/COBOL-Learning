@@ -4320,3 +4320,131 @@ Concepts covered:
 **Day 12 Status: COMPLETED**
 
 **Next: Day 13 – 88-Level Condition Names**
+## Day 13 – 88-Level Condition Names
+
+### 1. What is an 88-Level Condition Name?
+
+An 88-level condition name is used to give a meaningful name to a particular value or range of values associated with an existing variable.
+
+It makes conditions easier to read, understand, and reuse.
+
+**Example:**
+
+```cobol
+       01 STUDENT-STATUS PIC X.
+          88 PASSED VALUE "P".
+          88 FAILED VALUE "F".
+```
+
+- `STUDENT-STATUS` is the actual variable.
+- `PASSED` is a condition name that becomes TRUE when the variable contains `"P"`.
+- `FAILED` becomes TRUE when the variable contains `"F"`.
+
+### 2. Using 88-Level Conditions with IF
+
+Instead of repeatedly writing comparisons, we can directly use the condition name.
+
+**Without 88-level:**
+
+```cobol
+       IF STUDENT-STATUS = "P"
+           DISPLAY "STUDENT PASSED"
+       END-IF
+```
+
+**With 88-level:**
+
+```cobol
+       IF PASSED
+           DISPLAY "STUDENT PASSED"
+       END-IF
+```
+
+### 3. Multiple Condition Names
+
+We can define multiple 88-level condition names for one variable.
+
+```cobol
+       01 STUDENT-STATUS PIC X.
+          88 PASSED VALUE "P".
+          88 FAILED VALUE "F".
+          88 PENDING VALUE "N".
+```
+
+Each condition name represents a different possible value of the parent variable.
+
+### 4. Using THRU for a Range of Values
+
+`THRU` is used to define a range of values for a condition name.
+
+**Example:**
+
+```cobol
+       01 MARKS PIC 999.
+          88 EXCELLENT VALUE 90 THRU 100.
+          88 GOOD VALUE 75 THRU 89.
+          88 AVERAGE VALUE 50 THRU 74.
+          88 NEED-IMPROVEMENT VALUE 0 THRU 49.
+```
+
+Now we can check a student's grade using:
+
+```cobol
+       IF EXCELLENT
+           DISPLAY "EXCELLENT"
+       ELSE
+           IF GOOD
+               DISPLAY "GOOD"
+           END-IF
+       END-IF
+```
+
+### 5. Why Do We Need 88-Level Conditions?
+
+- Makes programs more readable.
+- Avoids repeatedly writing the same comparisons.
+- Gives meaningful names to conditions.
+- Makes code easier to maintain.
+- Allows the same condition to be reused in different parts of a program.
+
+**Important:** IF and ELSE control program decisions, whereas 88-level condition names give meaningful names to conditions.
+
+### 6. Is an 88-Level Condition Name a Variable?
+
+No. An 88-level condition name does not create separate storage.
+
+It is associated with an existing data item and checks whether that item's value matches the condition.
+
+### 7. COBOL Level Numbers
+
+| Level | Purpose |
+|---|---|
+| 01 | Main data record or group |
+| 02–49 | Data fields and group structures |
+| 66 | RENAMES clause |
+| 77 | Independent elementary data item |
+| 78 | Constant |
+| 88 | Condition name |
+
+**Remember:** 88 is a special level number reserved for condition names. It cannot be replaced with an arbitrary level number.
+
+### 8. Day 13 Practical Program – Student Grade Checker
+
+The program accepts student marks and identifies the grade using 88-level condition names.
+
+Concepts used:
+- WORKING-STORAGE SECTION
+- PIC 999
+- 88-level condition names
+- VALUE and THRU
+- ACCEPT and DISPLAY
+- IF, ELSE and END-IF
+- Nested IF statements
+
+### Key Takeaways
+
+1. 88-level condition names make conditions readable.
+2. They do not create independent variables.
+3. They are associated with an existing data item.
+4. THRU defines a range of values.
+5. The same condition name can be reused wherever needed in the program.
