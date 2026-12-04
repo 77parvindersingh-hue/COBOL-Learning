@@ -4448,3 +4448,126 @@ Concepts used:
 3. They are associated with an existing data item.
 4. THRU defines a range of values.
 5. The same condition name can be reused wherever needed in the program.
+## Day 14 – Numeric Editing and Edited PIC Fields
+
+### 1. What is Numeric Editing?
+
+Numeric editing is used to format numeric values for presentation.
+
+In COBOL, we distinguish between:
+- **Numeric fields:** Store actual numeric values.
+- **Edited PIC fields:** Format numeric values for display.
+
+Example:
+
+```cobol
+       01 STUDENT-MARKS PIC 999V99.
+       01 DISPLAY-MARKS PIC ZZ9.99.
+```
+
+### 2. Difference Between V and .
+
+| Symbol | Meaning |
+|---|---|
+| `V` | Implied decimal point; not displayed |
+| `.` | Actual decimal point displayed in an edited field |
+
+Example:
+
+```cobol
+       01 PRICE PIC 999V99.
+       01 DISPLAY-PRICE PIC ZZ9.99.
+```
+
+`PRICE` stores the numeric value, while `DISPLAY-PRICE` formats it with a visible decimal point.
+
+### 3. Numeric Editing Symbols
+
+| Symbol | Purpose |
+|---|---|
+| `9` | Displays a digit, including zero |
+| `Z` | Suppresses leading zeroes by replacing them with spaces |
+| `.` | Displays a decimal point |
+| `,` | Displays a comma separator |
+
+Example:
+
+```cobol
+       01 FIELD-1 PIC 999.
+       01 FIELD-2 PIC ZZ9.
+```
+
+For the value 45:
+
+- `999` displays `045`.
+- `ZZ9` displays ` 45`.
+
+### 4. MOVE Numeric Value into an Edited Field
+
+To format a numeric value, MOVE it into an edited PIC field.
+
+```cobol
+       MOVE STUDENT-MARKS TO DISPLAY-MARKS
+       DISPLAY DISPLAY-MARKS
+```
+
+The MOVE statement transfers the value and applies the edited field's formatting.
+
+### 5. Storage Precision vs Display Precision
+
+Storage precision determines how many decimal places a numeric field can hold.
+
+Display precision determines how many decimal places an edited field can show.
+
+Example:
+
+```cobol
+       01 BANK-BALANCE PIC 99999V999.
+       01 DISPLAY-BALANCE PIC ZZ999.99.
+```
+
+If the input is `1234.567`, the display in the GnuCOBOL exercise was:
+
+```text
+1234.56
+```
+
+The edited field has only two decimal positions, so the third decimal digit is not displayed. In this example, it is truncated rather than rounded.
+
+**Important:** Rounding and truncation are different operations.
+
+### 6. Practical Program – Bank Balance Formatter
+
+```cobol
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. TEST14.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 BANK-BALANCE PIC 99999V99.
+       01 DISPLAY-BALANCE PIC ZZ999.99.
+       PROCEDURE DIVISION.
+           DISPLAY "ENTER BANK BALANCE: "
+           ACCEPT BANK-BALANCE
+           MOVE BANK-BALANCE TO DISPLAY-BALANCE
+           DISPLAY "BANK BALANCE: " DISPLAY-BALANCE
+           STOP RUN.
+```
+
+The program:
+1. Accepts a bank balance.
+2. Stores it in a numeric field.
+3. Moves it into an edited PIC field.
+4. Displays the formatted balance.
+
+### 7. Key Takeaways
+
+1. Numeric fields store values; edited fields format values for presentation.
+2. `V` represents an implied decimal point.
+3. `.` displays an actual decimal point.
+4. `Z` suppresses unnecessary leading zeroes.
+5. `9` displays digits, including zeroes.
+6. `,` is used for comma formatting.
+7. Storage precision and display precision are not necessarily the same.
+8. Moving a value into a smaller edited field can lose precision; it does not automatically mean rounding.
+
+**Day 14 completed – Numeric Editing and Edited PIC Fields.**
