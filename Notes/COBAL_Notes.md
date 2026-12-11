@@ -4571,3 +4571,153 @@ The program:
 8. Moving a value into a smaller edited field can lose precision; it does not automatically mean rounding.
 
 **Day 14 completed – Numeric Editing and Edited PIC Fields.**
+## Day 15 – Advanced Numeric Editing in COBOL
+
+### 1. Currency Symbol ($)
+
+COBOL supports the `$` currency editing symbol for displaying monetary values.
+
+Example:
+
+```cobol
+       01 BANK-AMOUNT PIC 9(5)V99.
+       01 DISPLAY-AMOUNT PIC $$,$$9.99.
+```
+
+The edited field formats the amount with a currency symbol and comma separator.
+
+Example:
+
+```text
+1250.50  →  $1,250.50
+```
+
+### 2. Comma Insertion (,)
+
+The comma symbol is used to separate groups of digits and improve readability.
+
+Examples:
+
+| Numeric value | Formatted output |
+|---:|---:|
+| 1500.00 | 1,500.00 |
+| 25000.00 | 25,000.00 |
+| 125000.00 | 125,000.00 |
+
+Example PIC:
+
+```cobol
+       01 DISPLAY-AMOUNT PIC ZZ,ZZ9.99.
+```
+
+### 3. Sign Control (+ and -)
+
+COBOL provides editing symbols to display positive and negative signs.
+
+**Using +:**
+
+```cobol
+       01 DISPLAY-AMOUNT PIC +ZZ9.99.
+```
+
+- Positive values display a plus sign.
+- Negative values display a minus sign.
+
+**Using -:**
+
+```cobol
+       01 DISPLAY-AMOUNT PIC -ZZ9.99.
+```
+
+- Positive values display a space in the sign position.
+- Negative values display a minus sign.
+
+### 4. Signed Numeric Fields
+
+To store both positive and negative numbers, use `S` in the numeric PIC definition.
+
+Example:
+
+```cobol
+       01 TRANSACTION-AMOUNT PIC S9(5)V99.
+```
+
+- `S` represents a sign.
+- `9(5)` allows five integer digits.
+- `V99` represents two implied decimal places.
+
+An unsigned field such as `PIC 9(5)V99` is intended for non-negative values.
+
+### 5. Asterisk Protection (*)
+
+The `*` editing symbol replaces leading zero positions with asterisks.
+
+Example:
+
+```cobol
+       01 DISPLAY-AMOUNT PIC **999.99.
+```
+
+For a value of 45.50, the formatted result is:
+
+```text
+**45.50
+```
+
+This is also known as asterisk fill or check protection.
+
+### 6. Currency Symbols Beyond $
+
+Other currency symbols include:
+
+| Currency | Symbol |
+|---|---|
+| Indian Rupee | ₹ |
+| US Dollar | $ |
+| Euro | € |
+| British Pound | £ |
+| Japanese Yen | ¥ |
+
+The `$` is a COBOL currency editing symbol. Other symbols can be included as literal characters when the compiler, source encoding and runtime support them.
+
+An alternative is to display the currency separately:
+
+```cobol
+       DISPLAY "BALANCE (INR): " DISPLAY-AMOUNT
+```
+
+### 7. Practical Program – Transaction Formatter
+
+```cobol
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. TEST15.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 TRANSACTION-AMOUNT PIC 9(5)V99.
+       01 DISPLAY-AMOUNT PIC $$,$$9.99.
+       PROCEDURE DIVISION.
+           DISPLAY "ENTER AMOUNT: "
+           ACCEPT TRANSACTION-AMOUNT
+           MOVE TRANSACTION-AMOUNT TO DISPLAY-AMOUNT
+           DISPLAY "AMOUNT: " DISPLAY-AMOUNT
+           STOP RUN.
+```
+
+**Program working:**
+
+1. Accepts a transaction amount.
+2. Stores it in a numeric field.
+3. Moves the value into an edited PIC field.
+4. Displays the formatted amount with a currency symbol and comma.
+
+### 8. Key Takeaways
+
+1. `$` is used for currency editing.
+2. `,` improves the readability of large numbers.
+3. `+` and `-` control sign presentation.
+4. `S` allows a numeric field to store signed values.
+5. `*` replaces leading zero positions with asterisks.
+6. Currency symbols other than `$` may require literal-character and encoding support.
+7. Numeric storage and edited display fields serve different purposes.
+
+**Day 15 completed – Advanced Numeric Editing in COBOL.**
