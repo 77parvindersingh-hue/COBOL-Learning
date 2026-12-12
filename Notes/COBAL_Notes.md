@@ -5045,3 +5045,163 @@ Floating `$` insertion moves the currency symbol next to the significant amount.
 | Numeric editing | Formats amounts for readable output |
 
 **Day 17 Learning Outcome:** Learned how to process multiple banking transactions using COBOL tables, calculate a customer's remaining balance using an accumulator, and format financial values using numeric editing symbols.
+# Day 18 – Introduction to File Handling in COBOL
+
+## 1. What is File Handling?
+
+File handling allows a COBOL program to store information permanently in external files instead of keeping it only in temporary working memory.
+
+For example:
+- Saving bank transaction details.
+- Storing student records.
+- Saving employee information.
+- Reading previously saved records.
+
+## 2. Important File Handling Statements
+
+| Statement | Purpose |
+|---|---|
+| `OPEN` | Opens a file |
+| `READ` | Reads data from a file |
+| `WRITE` | Writes data into a file |
+| `CLOSE` | Closes a file |
+
+## 3. File Handling Structure
+
+COBOL uses additional sections and declarations for file handling.
+
+### A. ENVIRONMENT DIVISION
+
+```cobol
+ENVIRONMENT DIVISION.
+INPUT-OUTPUT SECTION.
+FILE-CONTROL.
+    SELECT MY-FILE ASSIGN TO "BANK.TXT"
+        ORGANIZATION IS LINE SEQUENTIAL.
+```
+
+- `SELECT` assigns a logical name to the file.
+- `ASSIGN TO` specifies the actual file name.
+- `ORGANIZATION IS LINE SEQUENTIAL` stores records as separate text lines.
+
+### B. FILE SECTION
+
+```cobol
+DATA DIVISION.
+FILE SECTION.
+FD MY-FILE.
+01 FILE-RECORD PIC X(50).
+```
+
+- `FD` describes the file.
+- `FILE-RECORD` represents the record written to or read from the file.
+- `PIC X(50)` allows up to 50 characters.
+
+### C. WORKING-STORAGE SECTION
+
+```cobol
+WORKING-STORAGE SECTION.
+01 MESSAGE-TEXT PIC X(50).
+```
+
+Working-storage variables hold temporary program data.
+
+## 4. Writing Data into a File
+
+Example:
+
+```cobol
+OPEN OUTPUT MY-FILE
+
+MOVE "WELCOME TO COBOL BANKING SYSTEM"
+    TO FILE-RECORD
+
+WRITE FILE-RECORD
+
+CLOSE MY-FILE
+
+DISPLAY "DATA SAVED SUCCESSFULLY"
+```
+
+### Execution flow
+
+1. `OPEN OUTPUT` opens the file for writing.
+2. `MOVE` places text into the file record.
+3. `WRITE` writes the record into the file.
+4. `CLOSE` closes the file.
+5. `DISPLAY` prints a confirmation in the terminal.
+
+**Important:** `OPEN OUTPUT` creates a file if it does not exist. If it already exists, its previous contents are replaced.
+
+## 5. Terminal Output vs File Output
+
+These are two different destinations.
+
+- `DISPLAY` shows information in the terminal.
+- `WRITE` saves information into the external file.
+
+For example:
+
+```cobol
+WRITE FILE-RECORD
+DISPLAY FILE-RECORD
+```
+
+The first statement saves the record; the second displays it in the terminal.
+
+## 6. File Handling with User Input
+
+We can accept information from the keyboard and save it into a file.
+
+```cobol
+ACCEPT FILE-RECORD
+WRITE FILE-RECORD
+```
+
+This allows users to enter their own data instead of writing fixed text into the program.
+
+## 7. File Handling with OCCURS and PERFORM VARYING
+
+We can combine previously learned concepts with file handling.
+
+For example:
+- Accept five bank names.
+- Store them in a table using `OCCURS`.
+- Use `PERFORM VARYING` to process each name.
+- Use `WRITE` to save each record.
+
+This combines table processing with permanent data storage.
+
+## 8. Important Concepts Revised in Day 18
+
+- `ACCEPT` – takes keyboard input.
+- `DISPLAY` – displays information.
+- `MOVE` – transfers values between fields.
+- `PIC X` – stores alphanumeric data.
+- `OCCURS` – creates repeated table entries.
+- `PERFORM VARYING` – processes table entries using a loop.
+- `OPEN`, `WRITE`, `CLOSE` – basic file operations.
+
+## 9. Day 18 Knowledge Test
+
+**Score: 7/8**
+
+Topics tested:
+- Arithmetic statements.
+- Table subscripts.
+- 88-level condition names.
+- Bank balance calculations.
+- Numeric editing.
+- PERFORM VARYING.
+- STRING.
+- Implied decimal positions.
+
+Revision needed: An 88-level condition name does not have independent storage. It is associated with its parent data item.
+
+## 10. Day 18 Summary
+
+Today I learned how COBOL programs interact with external text files and how to save information permanently.
+
+I also revised concepts from Days 1–17 through programming exercises and a knowledge test.
+
+**Next: Day 19 – Reading Files and Processing Stored Records.**
