@@ -1,0 +1,22 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. DAY16.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 STD-TABLE.
+           05 STD-MARKS PIC 999 OCCURS 5 TIMES.
+       01 I PIC 9.
+       PROCEDURE DIVISION.
+           PERFORM VARYING I FROM 1 BY 1 UNTIL I > 5
+               DISPLAY "ENTER MARKS FOR STUDENT " I
+               ACCEPT STD-MARKS(I)
+           END-PERFORM.
+           DISPLAY "----STD MARKS----"
+           PERFORM VARYING I FROM 1 BY 1 UNTIL I > 5
+               DISPLAY "STUDENT " I ": " STD-MARKS(I)
+           END-PERFORM.
+           DISPLAY "STUDENT 2: " STD-MARKS(2)
+
+           STOP RUN.
+           
+
+

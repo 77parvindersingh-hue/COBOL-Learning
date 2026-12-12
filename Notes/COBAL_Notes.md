@@ -4721,3 +4721,136 @@ An alternative is to display the currency separately:
 7. Numeric storage and edited display fields serve different purposes.
 
 **Day 15 completed – Advanced Numeric Editing in COBOL.**
+# Day 16 – OCCURS Clause and Basic Tables in COBOL
+
+## 1. What is OCCURS?
+
+The `OCCURS` clause is used to create a table (similar to an array in Python) that stores multiple values under one data item.
+
+Instead of declaring multiple variables separately, we can declare one variable that occurs multiple times.
+
+**Without OCCURS:**
+```cobol
+01 MARKS-1 PIC 999.
+01 MARKS-2 PIC 999.
+01 MARKS-3 PIC 999.
+```
+
+**With OCCURS:**
+```cobol
+01 STUDENT-TABLE.
+   05 STUDENT-MARKS PIC 999 OCCURS 5 TIMES.
+```
+
+This creates five occurrences of `STUDENT-MARKS`.
+
+## 2. Accessing Table Elements Using Subscripts
+
+A subscript specifies which occurrence of a table we want to access.
+
+```cobol
+STUDENT-MARKS(1)
+STUDENT-MARKS(2)
+STUDENT-MARKS(3)
+STUDENT-MARKS(4)
+STUDENT-MARKS(5)
+```
+
+**Important:** COBOL table subscripts start from 1, unlike Python lists, which start from 0.
+
+| COBOL | Python |
+|---|---|
+| STUDENT-MARKS(1) | marks[0] |
+| STUDENT-MARKS(2) | marks[1] |
+| STUDENT-MARKS(3) | marks[2] |
+
+## 3. Using OCCURS with PERFORM VARYING
+
+We can use `PERFORM VARYING` to access every occurrence of a table automatically.
+
+**Example: Accepting and displaying marks for five students**
+
+```cobol
+IDENTIFICATION DIVISION.
+PROGRAM-ID. DAY16.
+
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+
+01 STUDENT-TABLE.
+   05 STUDENT-MARKS PIC 999 OCCURS 5 TIMES.
+
+01 I PIC 9.
+
+PROCEDURE DIVISION.
+
+    PERFORM VARYING I FROM 1 BY 1 UNTIL I > 5
+        DISPLAY "ENTER MARKS FOR STUDENT " I
+        ACCEPT STUDENT-MARKS(I)
+    END-PERFORM
+
+    DISPLAY "----- STUDENT MARKS -----"
+
+    PERFORM VARYING I FROM 1 BY 1 UNTIL I > 5
+        DISPLAY "STUDENT " I ": "
+                STUDENT-MARKS(I)
+    END-PERFORM
+
+    STOP RUN.
+```
+
+### Explanation
+
+- `I` is the subscript used to access table elements.
+- `FROM 1` starts at the first occurrence.
+- `BY 1` increments the subscript by one.
+- `UNTIL I > 5` stops after all five occurrences have been processed.
+- `ACCEPT STUDENT-MARKS(I)` stores input in the corresponding occurrence.
+- `DISPLAY STUDENT-MARKS(I)` retrieves and displays the stored value.
+
+## 4. OCCURS with Different Data Types
+
+OCCURS can be used with numeric as well as alphanumeric data.
+
+**Numeric table:**
+```cobol
+01 MARKS-TABLE.
+   05 MARKS PIC 999 OCCURS 5 TIMES.
+```
+
+**Alphanumeric table:**
+```cobol
+01 BANK-TABLE.
+   05 BANK-NAME PIC X(20) OCCURS 5 TIMES.
+```
+
+For example:
+```cobol
+ACCEPT BANK-NAME(1)
+ACCEPT BANK-NAME(2)
+DISPLAY BANK-NAME(2)
+```
+
+This stores and retrieves bank names from the table.
+
+## 5. Important Points to Remember
+
+1. `OCCURS` creates multiple occurrences of a data item.
+2. A table is similar to an array in other programming languages.
+3. COBOL subscripts start from 1, not 0.
+4. Use parentheses to access a particular occurrence, e.g. `BANK-NAME(2)`.
+5. `PERFORM VARYING` makes it easier to process all table elements.
+6. The PIC clause determines the type and size of data stored in each occurrence.
+7. A table can contain numeric or alphanumeric data.
+
+## 6. Day 16 Summary
+
+| Concept | Purpose |
+|---|---|
+| OCCURS | Creates multiple occurrences of a data item |
+| Subscript | Accesses a particular occurrence |
+| PERFORM VARYING | Processes table elements using a loop |
+| PIC 999 OCCURS 5 TIMES | Creates five numeric entries |
+| PIC X(20) OCCURS 5 TIMES | Creates five alphanumeric entries |
+
+**Day 16 Learning Outcome:** Learned how to create basic COBOL tables using OCCURS, access individual elements using subscripts, and accept and display multiple values using PERFORM VARYING.
