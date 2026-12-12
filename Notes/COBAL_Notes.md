@@ -4854,3 +4854,194 @@ This stores and retrieves bank names from the table.
 | PIC X(20) OCCURS 5 TIMES | Creates five alphanumeric entries |
 
 **Day 16 Learning Outcome:** Learned how to create basic COBOL tables using OCCURS, access individual elements using subscripts, and accept and display multiple values using PERFORM VARYING.
+# Day 17 – Processing Tables, Accumulators and Banking Transactions
+
+## 1. Revisiting OCCURS
+
+The `OCCURS` clause creates multiple occurrences of a data item under one variable.
+
+Example:
+
+```cobol
+01 BANK-TABLE.
+   05 BANK-TRANSACTION PIC 9(6)V99 OCCURS 5 TIMES.
+```
+
+This creates five transaction entries.
+
+Each entry can be accessed using a subscript:
+
+```cobol
+BANK-TRANSACTION(1)
+BANK-TRANSACTION(2)
+BANK-TRANSACTION(3)
+BANK-TRANSACTION(4)
+BANK-TRANSACTION(5)
+```
+
+COBOL table subscripts start from 1.
+
+## 2. What is an Accumulator?
+
+An accumulator is a variable that maintains a running result while a program executes.
+
+For example, to calculate a total:
+
+```cobol
+01 TOTAL-AMOUNT PIC 9(7)V99.
+
+MOVE ZERO TO TOTAL-AMOUNT
+
+ADD TRANSACTION-AMOUNT(I) TO TOTAL-AMOUNT
+```
+
+To calculate a remaining bank balance, we can initialize the accumulator with the starting balance and subtract transactions.
+
+## 3. Calculating Remaining Bank Balance
+
+Suppose a customer has an initial bank balance of ₹1,00,000 and makes five withdrawals.
+
+| Transaction | Withdrawal | Remaining Balance |
+|---|---:|---:|
+| 1 | ₹10,000 | ₹90,000 |
+| 2 | ₹5,000 | ₹85,000 |
+| 3 | ₹15,000 | ₹70,000 |
+| 4 | ₹20,000 | ₹50,000 |
+| 5 | ₹10,000 | ₹40,000 |
+
+The remaining balance is calculated by subtracting each transaction from the starting balance.
+
+### COBOL code
+
+```cobol
+MOVE 100000 TO TOTAL-TRANSACTION
+
+PERFORM VARYING I FROM 1 BY 1 UNTIL I > 5
+    SUBTRACT BANK-TRANSACTION(I)
+        FROM TOTAL-TRANSACTION
+END-PERFORM
+```
+
+Here:
+- `MOVE 100000` sets the starting balance.
+- `SUBTRACT` deducts each transaction.
+- `TOTAL-TRANSACTION` maintains the updated remaining balance.
+
+**Important:** This example assumes every transaction is a withdrawal.
+
+## 4. ADD and SUBTRACT with Tables
+
+COBOL can perform arithmetic directly using individual table occurrences.
+
+**ADD:**
+
+```cobol
+ADD BANK-TRANSACTION(I) TO TOTAL-AMOUNT
+```
+
+Adds the current transaction to the accumulator.
+
+**SUBTRACT:**
+
+```cobol
+SUBTRACT BANK-TRANSACTION(I)
+    FROM TOTAL-AMOUNT
+```
+
+Subtracts the current transaction from the accumulator.
+
+The choice depends on the problem:
+- Use `ADD` to calculate a total.
+- Use `SUBTRACT` to calculate a remaining balance after deductions.
+
+## 5. Numeric Editing Using Z
+
+Numeric editing is used to display stored numeric values in a more readable format.
+
+The `Z` symbol suppresses unnecessary leading zeroes by replacing them with spaces.
+
+Example:
+
+```cobol
+01 AMOUNT PIC 9(6)V99.
+01 DISPLAY-AMOUNT PIC ZZZ,ZZ9.99.
+```
+
+After moving the numeric amount:
+
+```cobol
+MOVE AMOUNT TO DISPLAY-AMOUNT
+DISPLAY DISPLAY-AMOUNT
+```
+
+Example output:
+
+| Stored Amount | Edited Output |
+|---:|---:|
+| 45.00 | 45.00 |
+| 850.25 | 850.25 |
+| 1250.50 | 1,250.50 |
+| 100000.00 | 100,000.00 |
+
+## 6. Currency Editing Using $
+
+The `$` symbol inserts a currency sign into the displayed amount.
+
+Example:
+
+```cobol
+01 DISPLAY-AMOUNT PIC $$,$$$,$$9.99.
+```
+
+Example outputs:
+
+| Stored Amount | Edited Output |
+|---:|---:|
+| 45.00 | $45.00 |
+| 850.25 | $850.25 |
+| 1250.50 | $1,250.50 |
+| 100000.00 | $100,000.00 |
+
+Floating `$` insertion moves the currency symbol next to the significant amount.
+
+**Note:** `Z` and `$` are numeric editing symbols. The `V` in a numeric storage field represents an implied decimal point, whereas the actual `.` in an edited PIC displays a decimal point.
+
+## 7. Other Numeric Editing Symbols
+
+| Symbol | Purpose |
+|---|---|
+| `9` | Displays a digit, including zero |
+| `Z` | Suppresses leading zeroes |
+| `$` | Currency symbol |
+| `,` | Comma separator |
+| `.` | Actual decimal point in edited PIC |
+| `+` | Displays a positive or negative sign |
+| `-` | Sign editing |
+| `*` | Asterisk protection |
+
+## 8. Important Concepts Learned
+
+1. Processing multiple table entries using `OCCURS`.
+2. Accessing individual transactions using subscripts.
+3. Using `PERFORM VARYING` to process all transactions.
+4. Understanding accumulators and running calculations.
+5. Using `ADD` and `SUBTRACT` with table elements.
+6. Calculating a remaining bank balance.
+7. Using `Z` for leading-zero suppression.
+8. Using `$` for currency formatting.
+9. Separating stored numeric values from their displayed format.
+
+## 9. Day 17 Summary
+
+| Concept | Purpose |
+|---|---|
+| OCCURS | Stores multiple transactions |
+| Subscript | Accesses an individual transaction |
+| Accumulator | Maintains a running calculation |
+| ADD | Adds transaction amounts |
+| SUBTRACT | Deducts transaction amounts |
+| Z | Suppresses unnecessary leading zeroes |
+| $ | Displays a currency symbol |
+| Numeric editing | Formats amounts for readable output |
+
+**Day 17 Learning Outcome:** Learned how to process multiple banking transactions using COBOL tables, calculate a customer's remaining balance using an accumulator, and format financial values using numeric editing symbols.
