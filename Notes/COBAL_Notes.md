@@ -5205,3 +5205,443 @@ Today I learned how COBOL programs interact with external text files and how to 
 I also revised concepts from Days 1–17 through programming exercises and a knowledge test.
 
 **Next: Day 19 – Reading Files and Processing Stored Records.**
+# COBOL — Day 19: File Reading & Record Processing
+
+## 1. Introduction
+
+On Day 18, we learned how to write data into files.
+
+On Day 19, we learned how to:
+- Read existing files.
+- Process records one by one.
+- Detect the end of a file.
+- Count records.
+- Perform calculations using file data.
+- Apply conditions to records read from a file.
+
+**Main concept:** Reading and processing external data using COBOL.
+
+---
+
+## 2. OPEN INPUT
+
+`OPEN INPUT` opens an existing file for reading.
+
+Syntax:
+
+```cobol
+           OPEN INPUT MY-FILE
+```
+
+Example:
+
+```cobol
+           OPEN INPUT MY-FILE
+```
+
+Important:
+- `OPEN INPUT` is used for reading.
+- The file must already exist.
+- It does not create a new file.
+
+---
+
+## 3. READ Statement
+
+The `READ` statement reads a record from the file.
+
+Syntax:
+
+```cobol
+           READ MY-FILE
+```
+
+Example:
+
+```cobol
+           READ MY-FILE
+               AT END
+                   DISPLAY "END OF FILE"
+               NOT AT END
+                   DISPLAY FILE-RECORD
+           END-READ
+```
+
+### AT END
+
+Executes when COBOL reaches the end of the file and there are no more records to read.
+
+### NOT AT END
+
+Executes when a record is successfully read.
+
+| Statement | Purpose |
+|---|---|
+| `READ` | Reads a record |
+| `AT END` | Handles end of file |
+| `NOT AT END` | Processes a successfully read record |
+| `END-READ` | Ends the READ statement |
+
+---
+
+## 4. EXIT PERFORM
+
+`EXIT PERFORM` immediately exits the current `PERFORM` loop.
+
+Example:
+
+```cobol
+           PERFORM UNTIL 1 = 2
+
+               READ MY-FILE
+                   AT END
+                       EXIT PERFORM
+                   NOT AT END
+                       DISPLAY FILE-RECORD
+               END-READ
+
+           END-PERFORM
+```
+
+### How does this work?
+
+1. The loop starts.
+2. COBOL reads a record.
+3. If a record exists, it is displayed.
+4. The loop repeats.
+5. When the file ends, `AT END` executes.
+6. `EXIT PERFORM` terminates the loop.
+
+**Important:** `PERFORM UNTIL 1 = 2` creates a loop whose condition never becomes true. We therefore use `EXIT PERFORM` to leave it when the file ends.
+
+---
+
+## 5. CLOSE Statement
+
+After completing file operations, close the file.
+
+```cobol
+           CLOSE MY-FILE
+```
+
+Why?
+- Releases the file resource.
+- Completes the file operation.
+- Is part of proper file handling.
+
+---
+
+## 6. Complete File Reading Structure
+
+```cobol
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT MY-FILE ASSIGN TO "STUDENT.TXT"
+               ORGANIZATION IS LINE SEQUENTIAL.
+
+       DATA DIVISION.
+       FILE SECTION.
+       FD MY-FILE.
+       01 FILE-RECORD PIC X(50).
+
+       WORKING-STORAGE SECTION.
+       01 COUNTER PIC 99.
+
+       PROCEDURE DIVISION.
+
+           MOVE 0 TO COUNTER
+
+           OPEN INPUT MY-FILE
+
+           PERFORM UNTIL 1 = 2
+               READ MY-FILE
+                   AT END
+                       EXIT PERFORM
+                   NOT AT END
+                       ADD 1 TO COUNTER
+                       DISPLAY FILE-RECORD
+               END-READ
+           END-PERFORM
+
+           CLOSE MY-FILE
+
+           DISPLAY "TOTAL RECORDS: " COUNTER
+
+           STOP RUN.
+```
+
+---
+
+## 7. Counting Records
+
+We can count how many records are successfully read.
+
+```cobol
+                       ADD 1 TO COUNTER
+```
+
+The counter increases only when a record is successfully read.
+
+Example:
+
+If a file contains:
+
+```text
+AMAN
+RAHUL
+PRIYA
+KARAN
+SIMRAN
+```
+
+Output:
+
+```text
+AMAN
+RAHUL
+PRIYA
+KARAN
+SIMRAN
+TOTAL RECORDS: 05
+```
+
+We can also display record numbers:
+
+```cobol
+                       ADD 1 TO COUNTER
+                       DISPLAY "EMPLOYEE "
+                           COUNTER ": " FILE-RECORD
+```
+
+---
+
+## 8. Reading Numeric Records
+
+When a file contains numeric values, we can define the file record as numeric.
+
+Example:
+
+```cobol
+       FD MY-FILE.
+       01 FILE-RECORD PIC 9(6).
+```
+
+Suppose `BANK_TRANSACTION.TXT` contains:
+
+```text
+10000
+15000
+20000
+5000
+10000
+```
+
+Each record represents a withdrawal amount.
+
+We can use these values directly in arithmetic operations.
+
+---
+
+## 9. Processing Financial Records
+
+We can combine file reading with arithmetic operations.
+
+Example:
+
+Initial bank balance = ₹2,00,000.
+
+We need to calculate:
+- Total withdrawals.
+- Remaining balance.
+- Number of transactions.
+
+Variables:
+
+```cobol
+       01 COUNTER PIC 99.
+       01 STARTING-BALANCE PIC 9(7).
+       01 REMAINING-BALANCE PIC 9(7).
+       01 TOTAL-WITHDRAWALS PIC 9(7).
+```
+
+Initialization:
+
+```cobol
+           MOVE 200000 TO STARTING-BALANCE
+           MOVE STARTING-BALANCE TO REMAINING-BALANCE
+           MOVE 0 TO TOTAL-WITHDRAWALS
+           MOVE 0 TO COUNTER
+```
+
+Processing:
+
+```cobol
+                       ADD 1 TO COUNTER
+
+                       ADD FILE-RECORD
+                           TO TOTAL-WITHDRAWALS
+
+                       SUBTRACT FILE-RECORD
+                           FROM REMAINING-BALANCE
+```
+
+### Difference between the two variables
+
+**TOTAL-WITHDRAWALS**
+
+Accumulates all withdrawal amounts.
+
+**REMAINING-BALANCE**
+
+Tracks the balance left after each withdrawal.
+
+Example:
+
+| Description | Amount |
+|---|---:|
+| Starting balance | ₹2,00,000 |
+| Total withdrawals | ₹60,000 |
+| Remaining balance | ₹1,40,000 |
+
+---
+
+## 10. Applying 88-Level Conditions to File Records
+
+We can combine file reading with 88-level condition names.
+
+Example declarations:
+
+```cobol
+       01 STD-GRADES PIC 999.
+          88 EXCELLENT VALUE 90 THRU 100.
+          88 GOOD VALUE 75 THRU 89.
+          88 AVERAGE VALUE 50 THRU 74.
+          88 NEED-IMPROVEMENT VALUE 0 THRU 49.
+```
+
+Suppose the file contains:
+
+```text
+095
+078
+045
+088
+032
+```
+
+Inside `NOT AT END`:
+
+```cobol
+                       MOVE FILE-RECORD TO STD-GRADES
+
+                       IF EXCELLENT
+                           DISPLAY "EXCELLENT"
+                       ELSE
+                           IF GOOD
+                               DISPLAY "GOOD"
+                           ELSE
+                               IF AVERAGE
+                                   DISPLAY "AVERAGE"
+                               ELSE
+                                   IF NEED-IMPROVEMENT
+                                       DISPLAY
+                                           "NEEDS IMPROVEMENT"
+                                   ELSE
+                                       DISPLAY "INVALID MARKS"
+                                   END-IF
+                               END-IF
+                           END-IF
+                       END-IF
+
+                       DISPLAY "MARKS: " STD-GRADES
+```
+
+### Why is MOVE necessary?
+
+```cobol
+MOVE FILE-RECORD TO STD-GRADES
+```
+
+- `FILE-RECORD` receives the data from the file.
+- `STD-GRADES` stores the current student's marks.
+- The 88-level conditions evaluate `STD-GRADES`.
+
+The `MOVE` must happen before the `IF` conditions.
+
+Without it, the conditions would not evaluate the current record's marks.
+
+---
+
+## 11. Important Difference: DISPLAY vs WRITE
+
+| DISPLAY | WRITE |
+|---|---|
+| Displays information in the terminal | Writes a record into a file |
+| Used for terminal output | Used for file output |
+| Does not save data into a file | Saves data into the opened output file |
+
+Similarly:
+
+| OPEN INPUT | OPEN OUTPUT |
+|---|---|
+| Opens a file for reading | Opens a file for writing |
+| Reads existing records | Creates or replaces the output file |
+
+**Remember:** `OPEN OUTPUT` replaces existing file contents; it does not append to the file.
+
+---
+
+## 12. Day 19 Important Commands — Quick Revision
+
+| Command | Purpose |
+|---|---|
+| `OPEN INPUT` | Open file for reading |
+| `READ` | Read a record |
+| `AT END` | Handle end of file |
+| `NOT AT END` | Process successfully read record |
+| `EXIT PERFORM` | Exit current loop |
+| `END-READ` | End READ statement |
+| `CLOSE` | Close file |
+| `ADD 1 TO COUNTER` | Count records |
+| `MOVE` | Transfer record data into another variable |
+
+---
+
+## 13. Common Mistakes to Avoid
+
+1. Using `OPEN OUTPUT` instead of `OPEN INPUT` when reading.
+2. Forgetting to close the file.
+3. Forgetting `EXIT PERFORM` when using an intentional indefinite loop.
+4. Placing record-processing logic outside `NOT AT END`.
+5. Forgetting to initialize counters and accumulators.
+6. Checking 88-level conditions before moving the current file record into their parent variable.
+7. Using an incorrect PIC declaration for the file record.
+8. Keeping the input file in a different working directory from the program's runtime location.
+
+---
+
+## 14. Day 19 Practical Work Completed
+
+- **Task 1:** Read student names from `STD_NAME.TXT`.
+- **Task 2:** Read employee names from `EMP.TXT`, display employee numbers and count records.
+- **Task 3:** Read bank withdrawals from `BANK_TRANSACTION.TXT`, calculate total withdrawals and remaining balance.
+- **Task 4:** Read student marks from `STD_RESULT.TXT` and classify grades using 88-level conditions.
+
+---
+
+## 15. What I Learned Today
+
+Day 19 introduced the practical side of COBOL file processing.
+
+I learned that a COBOL program can read external records, process each record individually, perform calculations and apply conditions to the data.
+
+I also learned how file handling can be combined with concepts from previous days, including:
+- Variables and PIC clauses.
+- IF/ELSE conditions.
+- PERFORM loops.
+- Counters and accumulators.
+- Arithmetic statements.
+- 88-level condition names.
+
+**Day 19 takeaway:** COBOL can process business data directly from external files, one record at a time.
